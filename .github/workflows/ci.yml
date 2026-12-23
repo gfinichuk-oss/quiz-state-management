@@ -22,7 +22,7 @@ jobs:
           channel: stable
           cache: true
 
-      # У репозиторії може не бути platform-папок; flutter create додає їх,
+      # У репозиторії можуть бути platform-папки; flutter create додає відсутні,
       # не перезаписуючи наявні файли (lib, test, pubspec.yaml).
       - name: Generate platform folders
         run: flutter create . --platforms=web,android,ios --project-name quiz_state_app --org ua.edu.student
@@ -31,3 +31,52 @@ jobs:
       - name: Analyze (any issue fails the job)
         run: flutter analyze
       - run: flutter test
+
+  artifacts:
+    name: Screenshots, rebuild log, platform folders
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Потрібен запис, щоб закомітити згенеровані файли назад у репозиторій.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate platform folders
+        run: flutter create . --platforms=web,android,ios --project-name quiz_state_app --org ua.edu.student
+      - run: flutter pub get
+
+      - name: Render screenshots (golden files)
+        run: SCREENSHOTS=1 flutter test --update-goldens test/screenshots
+
+      - name: Write rebuild log (debugPrint output of the rebuild test)
+        run: REBUILD_LOG=1 flutter test test/rebuild_log_test.dart
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/screenshots/*.png docs/rebuild-log.txt
+          if git diff --cached --quiet; then echo "no doc changes"; else
+            git commit -m "docs: update screenshots and rebuild log [skip ci]"
+          fi
+          # Platform-папки один раз потрапляють у репозиторій, щоб проєкт був повним.
+          git add android ios web .metadata 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no platform changes"; else
+            git commit -m "chore: add platform folders (flutter create) [skip ci]"
+          fi
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: |
+            docs/screenshots/*.png
+            docs/rebuild-log.txt
+          if-no-files-found: error
