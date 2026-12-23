@@ -17,16 +17,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Create missing tags
+      - name: Create missing tags (GitHub API)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while read -r name sha; do
             [ -z "$name" ] && continue
+            full=$(git rev-parse "$sha^{commit}")
             if git rev-parse -q --verify "refs/tags/$name" >/dev/null; then
               echo "tag $name exists"
             else
-              git tag -a "$name" "$sha" -m "$name"
-              git push origin "refs/tags/$name"
+              gh api "repos/${{ github.repository }}/git/refs" -f ref="refs/tags/$name" -f sha="$full"
             fi
           done < .github/tags.txt
