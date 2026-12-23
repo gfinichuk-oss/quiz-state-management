@@ -121,5 +121,9 @@ void main() {
     if (Platform.environment['REBUILD_LOG'] == '1') {
       File('docs/rebuild-log.txt').writeAsStringSync(report.toString());
     }
+
+    // debugPrint має бути відновлений ДО кінця тіла тесту: інваріанти
+    // TestWidgetsFlutterBinding перевіряються раніше, ніж спрацюють tearDown.
+    debugPrint = original;
   });
 }
