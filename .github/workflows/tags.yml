@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           while read -r name sha; do
-            [ -z "$name" ] && continue
+            case "$name" in ""|\#*) continue;; esac
             full=$(git rev-parse "$sha^{commit}")
             if git rev-parse -q --verify "refs/tags/$name" >/dev/null; then
               echo "tag $name exists"
