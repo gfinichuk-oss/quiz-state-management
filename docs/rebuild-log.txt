@@ -1,0 +1,35 @@
+Журнал перебудов (етап 2). Рядок "build: X" - виклик build() віджета X.
+
+Дія: запуск застосунку
+  build: QuizApp
+  build: QuizScreen
+  build: QuestionPanel
+  build: ProgressTitle
+  build: ScoreBadge
+
+Дія: вибір варіанта (ще без підтвердження)
+  build: QuestionPanel
+
+Дія: кнопка «Підтвердити» (спільний стан змінився)
+  build: QuestionPanel
+  build: ProgressTitle
+  build: ScoreBadge
+
+Дія: кнопка «Наступне питання»
+  build: QuestionPanel
+  build: ProgressTitle
+  build: ScoreBadge
+
+Дія: кнопка «Показати результат» (перехід на екран результату)
+  build: ResultScreen
+  build: QuestionPanel
+  build: ProgressTitle
+  build: ScoreBadge
+
+Дія: кнопка «Пройти ще раз» (скидання без перезапуску)
+  build: QuizScreen
+  build: QuestionPanel
+  build: ProgressTitle
+  build: ScoreBadge
+  build: ResultScreen
+
