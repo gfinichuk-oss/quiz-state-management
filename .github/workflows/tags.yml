@@ -1,0 +1,32 @@
+name: Tags
+
+# Creates the git tags listed in .github/tags.txt ("<tag> <commit sha>") when they do not exist yet.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/tags.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tags:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create missing tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read -r name sha; do
+            [ -z "$name" ] && continue
+            if git rev-parse -q --verify "refs/tags/$name" >/dev/null; then
+              echo "tag $name exists"
+            else
+              git tag -a "$name" "$sha" -m "$name"
+              git push origin "refs/tags/$name"
+            fi
+          done < .github/tags.txt
