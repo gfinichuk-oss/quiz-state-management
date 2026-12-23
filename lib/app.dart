@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Корінь застосунку. На цьому кроці це лише каркас, екрани з'являться далі.
+import 'state/quiz_host.dart';
+
+/// Корінь застосунку.
 class QuizApp extends StatelessWidget {
   const QuizApp({super.key});
 
@@ -13,7 +15,7 @@ class QuizApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const Scaffold(body: Center(child: Text('Вікторина'))),
+      home: const QuizHost(),
     );
   }
 }

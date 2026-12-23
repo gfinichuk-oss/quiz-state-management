@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['stage-*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # У репозиторії може не бути platform-папок; flutter create додає їх,
+      # не перезаписуючи наявні файли (lib, test, pubspec.yaml).
+      - name: Generate platform folders
+        run: flutter create . --platforms=web,android,ios --project-name quiz_state_app --org ua.edu.student
+
+      - run: flutter pub get
+      - name: Analyze (any issue fails the job)
+        run: flutter analyze
+      - run: flutter test
