@@ -15,12 +15,12 @@ class QuizScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     debugPrint('build: QuizScreen');
-    return const Scaffold(
+    return Scaffold(
       appBar: AppBar(
-        title: ProgressTitle(),
-        actions: [ScoreBadge()],
+        title: const ProgressTitle(),
+        actions: const [ScoreBadge()],
       ),
-      body: QuestionPanel(),
+      body: const QuestionPanel(),
     );
   }
 }
