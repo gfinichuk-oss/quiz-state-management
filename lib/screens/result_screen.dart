@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../models/quiz_session.dart';
+import '../state/quiz_scope.dart';
 import '../widgets/mistake_card.dart';
 import '../widgets/result_summary.dart';
+import 'quiz_screen.dart';
 
 /// Екран результату: бали, відсоток, список помилок, «Пройти ще раз».
-/// ЕТАП 1: сесія і колбек приходять через конструктор.
+///
+/// ЕТАП 2: результат обчислюється з відповідей у QuizScope.of(context).session.
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({
-    super.key,
-    required this.session,
-    required this.onRestart,
-  });
-
-  final QuizSession session;
-  final VoidCallback onRestart;
+  const ResultScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('build: ResultScreen');
+    final model = QuizScope.of(context);
+    final session = model.session;
     final mistakes = session.mistakes;
 
     return Scaffold(
@@ -57,7 +55,14 @@ class ResultScreen extends StatelessWidget {
                 width: double.infinity,
                 child: FilledButton.icon(
                   key: const ValueKey<String>('restart_button'),
-                  onPressed: onRestart,
+                  onPressed: () {
+                    model.restart();
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const QuizScreen(),
+                      ),
+                    );
+                  },
                   icon: const Icon(Icons.refresh),
                   label: const Text('Пройти ще раз'),
                 ),

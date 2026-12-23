@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
-/// Заголовок AppBar: «Питання N з M».
-class ProgressTitle extends StatelessWidget {
-  const ProgressTitle({super.key, required this.current, required this.total});
+import '../state/quiz_scope.dart';
 
-  final int current;
-  final int total;
+/// Заголовок AppBar: «Питання N з M».
+///
+/// ЕТАП 2: бере дані із QuizScope.of(context), без параметрів.
+class ProgressTitle extends StatelessWidget {
+  const ProgressTitle({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Text('Питання $current з $total');
+    debugPrint('build: ProgressTitle');
+    final session = QuizScope.of(context).session;
+    return Text('Питання ${session.currentIndex + 1} з ${session.total}');
   }
 }
