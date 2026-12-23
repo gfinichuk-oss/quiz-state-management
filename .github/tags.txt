@@ -1,3 +1,0 @@
-stage-1-lifting 2ea39b0
-# tags are created by .github/workflows/tags.yml
-# (stage tags are created by .github/workflows/tags.yml)
