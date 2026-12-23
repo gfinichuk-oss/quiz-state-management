@@ -12,19 +12,19 @@
 
 Дія: кнопка «Підтвердити» (спільний стан змінився)
   build: QuestionPanel
-  build: ProgressTitle
   build: ScoreBadge
+  build: ProgressTitle
 
 Дія: кнопка «Наступне питання»
   build: QuestionPanel
-  build: ProgressTitle
   build: ScoreBadge
+  build: ProgressTitle
 
 Дія: кнопка «Показати результат» (перехід на екран результату)
   build: ResultScreen
   build: QuestionPanel
-  build: ProgressTitle
   build: ScoreBadge
+  build: ProgressTitle
 
 Дія: кнопка «Пройти ще раз» (скидання без перезапуску)
   build: QuizScreen
